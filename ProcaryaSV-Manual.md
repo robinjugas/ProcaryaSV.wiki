@@ -75,7 +75,7 @@ Other folders are created and filled with outputs by the pipeline:
 <EXAMPLE_DATA>/logs - created by pipeline, logs stored here
 ```
 
-# How to run the ProcaryaSV pipeline
+# Run the ProcaryaSV
 
 After you prepared the inputs, we recommend using the included BASH script **run_ProcaryaSV.sh**, which you should modify. You should check and modify the following variables:
 * WORK_DIR= path to the <EXAMPLE_DATA> where you place the data
