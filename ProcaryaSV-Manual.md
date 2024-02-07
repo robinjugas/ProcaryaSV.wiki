@@ -1,8 +1,11 @@
 # ProcaryaSV
 * an SV/CNV calling pipeline focused on bacterial genomes
 * build with Snakemake workflow
-* consensus-based SV/CNV merging from 6 callers -  [DELLY2](https://github.com/dellytools/delly), [LUMPY](https://github.com/arq5x/lumpy-sv),
-[Pindel](https://github.com/genome/pindel), [CNVnator](https://github.com/abyzovlab/CNVnator),[INSurVeyor](https://github.com/kensung-lab/INSurVeyor), and [CNproScan](https://github.com/robinjugas/CNproScan). 
+* sequencing reads QC and trimming
+* sequencing reads alignment
+* 6 SV/CNV callers -  [DELLY2](https://github.com/dellytools/delly), [LUMPY](https://github.com/arq5x/lumpy-sv),
+[Pindel](https://github.com/genome/pindel), [CNVnator](https://github.com/abyzovlab/CNVnator),[INSurVeyor](https://github.com/kensung-lab/INSurVeyor), and [CNproScan](https://github.com/robinjugas/CNproScan)
+* consensus-based SV/CNV merging 
 
 # Installation
 The only option to download the ProcaryaSV is to clone/download the GitHub repository. \
