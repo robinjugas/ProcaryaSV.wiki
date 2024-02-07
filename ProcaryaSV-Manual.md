@@ -15,7 +15,7 @@ All other stuff is being handled by the pipeline.
 
 # Inputs preparation
 <ul>
-<li>YAML configuration file -- **you can find the example in config.yaml with all parameters** </li>
+<li>YAML configuration file -- <strong>you can find the example in config.yaml with all parameters</strong> </li>
 <li>sequencing reads --  place reads in the folder structure: "<EXAMPLE_DATA>/results/raw_reads". The path structure /results/raw_reads is necessary. <EXAMPLE_DATA> is folder name defined by you.  </li>
 <li>fasta reference file -- filename and filepath specified in the yaml configuration file </li> 
 </ul>
