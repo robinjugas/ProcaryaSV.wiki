@@ -21,43 +21,47 @@ All other stuff is being handled by the pipeline.
 </ul>
 
 ## YAML configuration file contains:
-General settings:
-* path to and name of reference FASTA file used for alignment
+**General settings:**
+* **path to and name of reference FASTA file used for alignment**
 * paired-end reads tags - e.g. ["_R1", "_R2"], or ["_1", "_2"], or any-other user defined matching the sequencing reads name pattern. 
 * reads_extension - e.g. ".fastq", or ".fq", or ".fastq.gz", or ".fq.gz" or any-other user defined. The read extension should be used by tools used in the pipeline. 
 * callers - Python list of callers to be used. 
 * reads_trimming - true or false, if you want to trim adapters and low-quality ends with TrimGalore
 * QCreports - true or false, if you want to create FASTQC and MultiQC reports
 
-CNproScan settings:
+**CNproScan settings:**
 * cnproscan_GC_normalization: true or false, true for CNproScan' optional GC normalization
 * cnproscan_MAPPABILITY_normalization: true or false, true for CNproScan' optional mappability normalization
 * cnproscan_ORIC_normalization: true or false, true for CNproScan' optional origin of replication normalization, requires the cnproscan_ORIC_POSITION
-* cnproscan_ORIC_POSITION: INTEGER or NA, use DORIC database to search the origin of replication of the used FASTA reference record
+* cnproscan_ORIC_POSITION: NA - integer, use DORIC database to search the origin of replication of the used FASTA reference record
 
-ProcaryaSV merging SV/CNV settings:
-*procaryaSV_minCallersCNV: 3 # procaryaSV Merging argument - minimal callers threshold to include the CNVs, recommended 2 or 3
-*procaryaSV_minCallersINV: 2 # procaryaSV Merging argument - minimal callers threshold to include the INV - Inversions, recommended 2
-*procaryaSV_minCallersINS: 1 # procaryaSV Merging argument - minimal callers threshold to include the INS - Insertions, recommended 1
-*procaryaSV_min_sv_length: 1 # procaryaSV Merging argument - minimal SV length to include the CNV/SV
-*procaryaSV_max_sv_length: NA # procaryaSV Merging argument - maximal SV length to include the CNV/SV, certain callers call false very long events
-procaryaSV_maxGap: 2000 # procaryaSV Merging argument - maximal Gap between SVs before they are merged together. SVs further than this maxGap are not merged
+**ProcaryaSV merging SV/CNV settings:**
+* procaryaSV_minCallersCNV: 3 - integer, minimal callers threshold to call the CNV (DEL or DUP), recommended 2 or 3
+* procaryaSV_minCallersINV: 2 - integer, minimal callers threshold to call the INV - Inversions, recommended 2
+* procaryaSV_minCallersINS: 1 - integer, minimal callers threshold to call the INS - Insertions, recommended 1
+* procaryaSV_min_sv_length: 1 - integer, minimal SV length to include the CNV/SV
+* procaryaSV_max_sv_length: NA - integer, maximal SV length to include the CNV/SV, certain callers call  very long false events
+* procaryaSV_maxGap: 2000 - integer, maximal Gap between SVs before they are merged together. SVs further than this maxGap are not merged
 
-Survivor merging SV/CNV settings:
-survivor_minCallers: 1  # survivor Merging argument - minimal callers threshold to include the CNV/SV
-survivor_min_sv_length: 1 # survivorMerging argument - minimal SV length to include the CNV/SV
-survivor_max_allowed_space: 1000 # survivor Merging argument - maximal Gap between SVs before they are merged together. SVs further than this maxGap are not merged
+**Survivor merging SV/CNV settings:**
+* survivor_minCallers: 3 - integer, minimal callers threshold to include the CNV/SV, recommended 2 or 3
+* survivor_min_sv_length: 1 - integer, minimal SV length to include the CNV/SV
+* survivor_max_allowed_space: 1000 - integer, maximal Gap between SVs before they are merged together. SVs further than this maxGap are not merged
 
+**samples**
+* here you define the prefixes of your sample names - e.g. filename **S01_R1.fastq** -> **S01** is the prefix. Each prefix should be unique. 
 
 If your data contains mixed sequencing reads name pattern, run the pipeline separately for each batch. 
 
+
 ## Required folder structure
+The ProcaryaSV pipeline assumes certain folder structure, e.g. it takes sequencing reads from the /results/raw_reads folder. 
 Please, create the initial following structure and place the sequencing data within:
 ```
 <EXAMPLE_DATA>/results/raw_reads    (EXAMPLE_DATA is folder name defined by you)
 ```
 
-Other folders created later by the pipeline:
+Other folders are created and filled with outputs by the pipeline:
 ```
 <EXAMPLE_DATA>/results  (EXAMPLE_DATA is folder name defined by you)
     - raw_reads - created by you, put the sequencing reads here
