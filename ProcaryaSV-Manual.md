@@ -30,19 +30,20 @@ General settings:
 * QCreports - true or false, if you want to create FASTQC and MultiQC reports
 
 CNproScan settings:
-cnproscan_GC_normalization: TRUE #CNproScan optional GC normalization
-cnproscan_MAPPABILITY_normalization: TRUE #CNproScan optional mappability normalization
-cnproscan_ORIC_normalization: FALSE #CNproScan optional origin of replication normalization, this option requires to define the oriC position tied to the reference FASTA file
-cnproscan_ORIC_POSITION: 1
+* cnproscan_GC_normalization: true or false, true for CNproScan' optional GC normalization
+* cnproscan_MAPPABILITY_normalization: true or false, true for CNproScan' optional mappability normalization
+* cnproscan_ORIC_normalization: true or false, true for CNproScan' optional origin of replication normalization, requires the cnproscan_ORIC_POSITION
+* cnproscan_ORIC_POSITION: INTEGER or NA, use DORIC database to search the origin of replication of the used FASTA reference record
 
-procaryaSV_minCallersCNV: 3 # procaryaSV Merging argument - minimal callers threshold to include the CNVs, recommended 2 or 3
-procaryaSV_minCallersINV: 2 # procaryaSV Merging argument - minimal callers threshold to include the INV - Inversions, recommended 2
-procaryaSV_minCallersINS: 1 # procaryaSV Merging argument - minimal callers threshold to include the INS - Insertions, recommended 1
-
-procaryaSV_min_sv_length: 1 # procaryaSV Merging argument - minimal SV length to include the CNV/SV
-procaryaSV_max_sv_length: NA # procaryaSV Merging argument - maximal SV length to include the CNV/SV, certain callers call false very long events
+ProcaryaSV merging SV/CNV settings:
+*procaryaSV_minCallersCNV: 3 # procaryaSV Merging argument - minimal callers threshold to include the CNVs, recommended 2 or 3
+*procaryaSV_minCallersINV: 2 # procaryaSV Merging argument - minimal callers threshold to include the INV - Inversions, recommended 2
+*procaryaSV_minCallersINS: 1 # procaryaSV Merging argument - minimal callers threshold to include the INS - Insertions, recommended 1
+*procaryaSV_min_sv_length: 1 # procaryaSV Merging argument - minimal SV length to include the CNV/SV
+*procaryaSV_max_sv_length: NA # procaryaSV Merging argument - maximal SV length to include the CNV/SV, certain callers call false very long events
 procaryaSV_maxGap: 2000 # procaryaSV Merging argument - maximal Gap between SVs before they are merged together. SVs further than this maxGap are not merged
 
+Survivor merging SV/CNV settings:
 survivor_minCallers: 1  # survivor Merging argument - minimal callers threshold to include the CNV/SV
 survivor_min_sv_length: 1 # survivorMerging argument - minimal SV length to include the CNV/SV
 survivor_max_allowed_space: 1000 # survivor Merging argument - maximal Gap between SVs before they are merged together. SVs further than this maxGap are not merged
