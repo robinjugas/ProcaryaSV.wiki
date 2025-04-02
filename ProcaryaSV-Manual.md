@@ -13,7 +13,7 @@ The ProcaryaSV folder can be stored anywhere, the path to the Snakefile is defin
 or by the user-defined snakemake command (--snakefile option).
 
 Before running the ProcaryaSV, it is neccessary to create a Conda environment, named **ProcaryaSV_conda** in our example: \
-`conda create --name ProcaryaSV_conda -c bioconda -c conda-forge snakemake mamba` 
+`conda create --name ProcaryaSV_conda -c bioconda -c conda-forge snakemake=5.13.0 mamba` 
 
 All other stuff is being handled by the pipeline.
 
